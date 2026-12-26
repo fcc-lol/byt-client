@@ -6,7 +6,7 @@ class SocketService {
   notificationCallbacks = new Set();
   reconnectAttempts = 0;
   maxReconnectAttempts = 5;
-  serverUrl = process.env.REACT_APP_SERVER_SOCKET_URL;
+  serverUrl = import.meta.env.REACT_APP_SERVER_SOCKET_URL;
 
   static getInstance() {
     if (!SocketService.instance) {

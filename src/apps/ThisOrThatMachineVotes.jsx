@@ -171,7 +171,7 @@ const ThisOrThat = () => {
         "fccApiKey"
       );
       const response = await fetch(
-        `${process.env.REACT_APP_SERVER_API_URL}/api/this-or-that/random-pair?fccApiKey=${fccApiKey}`
+        `${import.meta.env.REACT_APP_SERVER_API_URL}/api/this-or-that/random-pair?fccApiKey=${fccApiKey}`
       );
       const data = await response.json();
       if (data) {

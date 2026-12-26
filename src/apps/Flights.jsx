@@ -81,10 +81,10 @@ const FlightArrivals = () => {
       // Fetch both arrivals and departures in parallel
       const [arrivalsResponse, departuresResponse] = await Promise.all([
         fetch(
-          `${process.env.REACT_APP_SERVER_API_URL}/api/flights/arrivals?fccApiKey=${fccApiKey}`
+          `${import.meta.env.REACT_APP_SERVER_API_URL}/api/flights/arrivals?fccApiKey=${fccApiKey}`
         ),
         fetch(
-          `${process.env.REACT_APP_SERVER_API_URL}/api/flights/departures?fccApiKey=${fccApiKey}`
+          `${import.meta.env.REACT_APP_SERVER_API_URL}/api/flights/departures?fccApiKey=${fccApiKey}`
         )
       ]);
 

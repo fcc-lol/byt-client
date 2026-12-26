@@ -210,14 +210,14 @@ function SpringBoard() {
       try {
         // Import the apps configuration
         const appsConfig = await import("./apps.json");
-        const context = require.context("./apps", false, /\.js$/);
+        const modules = import.meta.glob("./apps/*.jsx", { eager: true });
         const loadedApps = [];
 
         // Load apps in the order specified in the configuration array
         for (const appName of appsConfig.default) {
           try {
             // Import the specific app component
-            const module = context(`./${appName}.js`);
+            const module = modules[`./apps/${appName}.jsx`];
             const AppComponent = module.default || Object.values(module)[0];
 
             // Convert filename to display name (add spaces before capital letters)
@@ -228,7 +228,7 @@ function SpringBoard() {
               component: <AppComponent />
             });
           } catch (error) {
-            console.warn(`Failed to load app: ${appName}.js`, error);
+            console.warn(`Failed to load app: ${appName}.jsx`, error);
           }
         }
 

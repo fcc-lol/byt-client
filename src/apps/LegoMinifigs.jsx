@@ -65,7 +65,7 @@ const LegoMinifigs = () => {
     fetch: async (randomId) => {
       const paddedId = randomId.toString().padStart(6, "0");
       const response = await fetch(
-        `${process.env.REACT_APP_SERVER_API_URL}/api/rebrickable/minifigs/fig-${paddedId}?fccApiKey=${fccApiKey}`
+        `${import.meta.env.REACT_APP_SERVER_API_URL}/api/rebrickable/minifigs/fig-${paddedId}?fccApiKey=${fccApiKey}`
       );
       const data = await response.json();
       if (data.set_img_url) {

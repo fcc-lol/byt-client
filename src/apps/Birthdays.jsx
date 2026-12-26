@@ -64,7 +64,7 @@ const Birthdays = () => {
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_SERVER_API_URL}/api/birthdays?fccApiKey=${fccApiKey}`
+        `${import.meta.env.REACT_APP_SERVER_API_URL}/api/birthdays?fccApiKey=${fccApiKey}`
       );
 
       if (!response.ok) {

@@ -237,7 +237,7 @@ const LiteraryClock = () => {
       );
       const response = await fetch(
         `${
-          process.env.REACT_APP_SERVER_API_URL
+          import.meta.env.REACT_APP_SERVER_API_URL
         }/api/literary-clock/${paddedHours}/${paddedMinutes}?fccApiKey=${encodeURIComponent(
           fccApiKey || ""
         )}`
